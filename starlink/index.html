@@ -128,6 +128,65 @@
     top: 50%; left: 50%; transform: translate(-50%, -50%);
   }
   .hero-content { position: relative; z-index: 1; max-width: 840px; }
+  .season-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .season-snow {
+    position: absolute; left: var(--x); top: -32px; color: #e5f7ff;
+    font-size: var(--size); opacity: 0;
+    animation: season-fall var(--duration) linear infinite;
+    animation-delay: var(--delay);
+  }
+  @keyframes season-fall {
+    0% { opacity: 0; transform: translate3d(0,0,0) rotate(0deg); }
+    12%, 78% { opacity: 0.55; }
+    100% { opacity: 0; transform: translate3d(38px,110vh,0) rotate(150deg); }
+  }
+  .season-lights {
+    position: absolute; top: 76px; left: 3%; right: 3%; height: 24px;
+    display: flex; justify-content: space-around;
+    border-top: 1px solid rgba(255,255,255,0.12); border-radius: 0 0 50% 50%;
+  }
+  .season-lights i {
+    width: 7px; height: 11px; border-radius: 3px 3px 50% 50%;
+    background: #e8c573; color: #e8c573; box-shadow: 0 2px 9px currentColor;
+    animation: season-glow 4s ease-in-out infinite alternate;
+  }
+  .season-lights i:nth-child(3n) { background: #81d8bd; color: #81d8bd; animation-delay: -2s; }
+  .season-lights i:nth-child(3n + 2) { background: #dc8790; color: #dc8790; animation-delay: -1s; }
+  @keyframes season-glow { from { opacity: 0.35; } to { opacity: 0.85; } }
+  .season-firework {
+    position: absolute; left: 8%; top: 32%; width: 3px; height: 3px;
+    border-radius: 50%; color: #e8c573; opacity: 0;
+    box-shadow: 0 -36px currentColor, 25px -25px currentColor, 36px 0 currentColor,
+      25px 25px currentColor, 0 36px currentColor, -25px 25px currentColor,
+      -36px 0 currentColor, -25px -25px currentColor;
+    animation: season-burst 11s ease-out infinite;
+  }
+  .season-firework:nth-of-type(2) { left: 91%; top: 43%; color: #8ad9e8; animation-delay: -5s; }
+  .season-firework:nth-of-type(3) { left: 87%; top: 76%; color: #dc8790; animation-delay: -8s; }
+  @keyframes season-burst {
+    0%, 74% { opacity: 0; transform: scale(0.1); }
+    76% { opacity: 0.65; transform: scale(0.35); }
+    89%, 100% { opacity: 0; transform: scale(1.7); }
+  }
+  .season-toggle {
+    position: absolute; right: 18px; bottom: 18px; z-index: 2;
+    width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%; background: #10191c; color: #dcecf2;
+    font-size: 15px; cursor: pointer;
+  }
+  #hero.season-paused .season-scene * { animation-play-state: paused; }
+  .offer-chip { max-width: 100%; }
+  .offer-chip .season-tree { font-size: 22px; line-height: 1; flex-shrink: 0; }
+  @media (max-width: 780px) {
+    .season-lights { top: 70px; }
+    .season-firework { left: 4%; }
+    .season-snow:nth-child(even) { display: none; }
+    .offer-chip { gap: 7px; padding: 8px 12px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .season-snow, .season-firework, .season-toggle { display: none; }
+    .season-lights i { animation: none; opacity: 0.65; }
+  }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
@@ -601,6 +660,25 @@
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="stars"></div>
+  <div class="season-scene" aria-hidden="true">
+    <div class="season-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="season-snow" style="--x:3%;--size:13px;--duration:15s;--delay:-4s">❄</span>
+    <span class="season-snow" style="--x:10%;--size:8px;--duration:19s;--delay:-13s">❄</span>
+    <span class="season-snow" style="--x:17%;--size:11px;--duration:17s;--delay:-9s">❄</span>
+    <span class="season-snow" style="--x:25%;--size:7px;--duration:21s;--delay:-2s">❄</span>
+    <span class="season-snow" style="--x:32%;--size:12px;--duration:18s;--delay:-14s">❄</span>
+    <span class="season-snow" style="--x:39%;--size:8px;--duration:23s;--delay:-7s">❄</span>
+    <span class="season-snow" style="--x:46%;--size:10px;--duration:20s;--delay:-17s">❄</span>
+    <span class="season-snow" style="--x:53%;--size:7px;--duration:16s;--delay:-5s">❄</span>
+    <span class="season-snow" style="--x:60%;--size:13px;--duration:22s;--delay:-11s">❄</span>
+    <span class="season-snow" style="--x:67%;--size:8px;--duration:18s;--delay:-3s">❄</span>
+    <span class="season-snow" style="--x:74%;--size:10px;--duration:24s;--delay:-19s">❄</span>
+    <span class="season-snow" style="--x:81%;--size:7px;--duration:17s;--delay:-8s">❄</span>
+    <span class="season-snow" style="--x:88%;--size:12px;--duration:21s;--delay:-15s">❄</span>
+    <span class="season-snow" style="--x:94%;--size:9px;--duration:19s;--delay:-6s">❄</span>
+    <b class="season-firework"></b><b class="season-firework"></b><b class="season-firework"></b>
+  </div>
+  <button class="season-toggle" type="button" aria-label="Feestanimatie pauzeren" aria-pressed="false" title="Feestanimatie pauzeren" onclick="toggleSeasonEffects(this)">Ⅱ</button>
   <div class="orbit-ring" style="width:600px;height:600px;"></div>
   <div class="orbit-ring" style="width:900px;height:900px;"></div>
   <div class="orbit-ring" style="width:1200px;height:1200px;"></div>
@@ -613,7 +691,7 @@
     <p class="hero-sub">
       Geen trage campingwifi. Geen duur roaming. Geen gedoe. Neem onze Starlink Mini mee en geniet van razendsnel, betrouwbaar internet — op de camping, het water of hoog in de bergen.
     </p>
-    <div class="offer-chip">Holiday Season · tijdelijk 40% korting vanaf 2 weken</div>
+    <div class="offer-chip"><span class="season-tree" aria-hidden="true">🎄</span><span>Holiday Season · tijdelijk 40% korting vanaf 2 weken</span></div>
     <div class="speed-tag">⚡ Tot 300+ Mbps · Unlimited · 40+ landen</div>
     <div class="hero-buttons">
       <a href="#reserveer" class="btn-primary">Reserveer jouw set →</a>
@@ -1018,6 +1096,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
 <script>
+function toggleSeasonEffects(button) {
+  const paused = document.getElementById('hero').classList.toggle('season-paused');
+  const label = paused ? 'Feestanimatie hervatten' : 'Feestanimatie pauzeren';
+  button.setAttribute('aria-pressed', String(paused));
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  button.textContent = paused ? '▶' : 'Ⅱ';
+}
 // ── MOBILE NAV ─────────────────────────────────────
 function toggleMobileNav() {
   const menu = document.getElementById('mobileNav');
